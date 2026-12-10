@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão Estoque</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>Gestão Estoque</h2>
+            <span>Controle de Estoque Setor Livros CSC</span>
+        </div>
+
+        <nav>
+            <a href="#" class="active" data-page="dashboard">Dashboard</a>
+            <a href="#" data-page="editoras">Editoras</a>
+            <a href="#" data-page="remessas">Remessas</a>
+            <a href="#" data-page="estoque">Estoque</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <h2 id="page-title">Dashboard</h2>
+            <span>Sistema de Controle de Estoque</span>
+        </header>
+
+        <section id="dashboard" class="page">
+            <section class="welcome">
+                <h1>Bem-vindo ao Gestão Estoque CSC</h1>
+                <p>Acompanhe e gerencie o estoque das editoras.</p>
+            </section>
+
+            <section class="cards">
+                <div class="card">
+                    <h3>Editoras cadastradas</h3>
+                    <p id="total-editoras">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Remessas cadastradas</h3>
+                    <p id="total-remessas">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Quantidade total</h3>
+                    <p id="quantidade-total">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Quantidade reservada</h3>
+                    <p id="quantidade-reservada">0</p>
+                </div>
+
+                <div class="card highlight">
+                    <h3>Quantidade disponível</h3>
+                    <p id="quantidade-disponivel">0</p>
+                </div>
+            </section>
+        </section>
+
+        <section id="editoras" class="page hidden">
+
+            <div class="section-header">
+                <div>
+                    <h1>Editoras</h1>
+                    <p>Cadastre e gerencie as editoras.</p>
+                </div>
+
+                <button id="btn-nova-editora">+ Nova editora</button>
+            </div>
+
+            <form id="form-editora" class="formulario hidden">
+                <h3>Cadastrar editora</h3>
+
+                <label for="nome-editora">Nome da editora</label>
+                <input
+                    type="text"
+                    id="nome-editora"
+                    placeholder="Digite o nome da editora"
+                    required
+                >
+
+                <div class="form-actions">
+                    <button type="button" id="btn-cancelar" class="btn-cancelar">
+                        Cancelar
+                    </button>
+
+                    <button type="submit">Salvar editora</button>
+                </div>
+            </form>
+
+            <div class="lista-editoras">
+                <div class="lista-header">
+                    <h3>Editoras cadastradas</h3>
+                    <input
+                        type="search"
+                        id="pesquisa-editora"
+                        placeholder="Pesquisar editora..."
+                    >
+                </div>
+
+                <div id="mensagem"></div>
+
+                <div class="tabela-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nome da editora</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-editoras"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        
+<section id="remessas" class="page hidden">
+
+    <div class="section-header">
+        <div>
+            <h1>Remessas</h1>
+            <p>Cadastre e gerencie as remessas das editoras.</p>
+        </div>
+
+        <button id="btn-nova-remessa">+ Nova remessa</button>
+    </div>
+
+    <!-- FORMULÁRIO -->
+    <form id="form-remessa" class="formulario hidden">
+
+        <h3>Cadastrar remessa</h3>
+
+        <label for="editora-remessa">Editora</label>
+        <select id="editora-remessa" required>
+            <option value="">Selecione uma editora</option>
+        </select>
+
+        <label for="codigo-remessa">Remessa</label>
+        <input
+            type="text"
+            id="codigo-remessa"
+            placeholder="Ex.: REM-001"
+            required
+        >
+
+        <label for="total-remessa">Quantidade total</label>
+        <input type="number" id="total-remessa" min="0" required>
+
+        <label for="reservado-remessa">Quantidade reservada</label>
+        <input type="number" id="reservado-remessa" min="0" required>
+
+        <label for="disponivel-remessa">Quantidade disponível</label>
+        <input type="number" id="disponivel-remessa" min="0" required>
+
+        <div class="form-actions">
+
+            <button type="button" id="btn-cancelar-remessa" class="btn-cancelar">
+                Cancelar
+            </button>
+
+            <button type="submit">Salvar remessa</button>
+
+        </div>
+
+    </form>
+
+    <!-- LISTAGEM -->
+    <div class="lista-editoras">
+
+        <div class="lista-header">
+            <h3>Remessas cadastradas</h3>
+
+            <select id="filtro-editora">
+                <option value="">Todas as editoras</option>
+            </select>
+        </div>
+
+        <div id="mensagem-remessa"></div>
+
+        <div class="tabela-container">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Editora</th>
+                        <th>Remessa</th>
+                        <th>Total</th>
+                        <th>Reservado</th>
+                        <th>Disponível</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabela-remessas"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+        <section id="estoque" class="page hidden">
+
+    <div class="section-header">
+        <div>
+            <h2>Controle de Estoque</h2>
+            <p>Consulte as quantidades disponíveis por editora e remessa.</p>
+        </div>
+    </div>
+
+    <div class="formulario">
+
+        <div class="campo">
+            <label for="filtro-estoque-editora">Filtrar por editora</label>
+            <select id="filtro-estoque-editora">
+                <option value="">Todas as editoras</option>
+            </select>
+        </div>
+
+        <div class="campo">
+            <label for="pesquisa-estoque">Pesquisar remessa</label>
+            <input
+                type="text"
+                id="pesquisa-estoque"
+                placeholder="Digite o código da remessa"
+            >
+        </div>
+
+    </div>
+
+    <div class="lista-editoras">
+        <h3>Estoque cadastrado</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Editora</th>
+                    <th>Remessa</th>
+                    <th>Quantidade total</th>
+                    <th>Reservada</th>
+                    <th>Disponível</th>
+                </tr>
+            </thead>
+
+            <tbody id="tabela-estoque"></tbody>
+        </table>
+    </div>
+
+</section>
+
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
