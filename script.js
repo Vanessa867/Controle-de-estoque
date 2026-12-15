@@ -433,17 +433,63 @@ document.getElementById("filtro-editora")
     .addEventListener("change", listarRemessas);
 
 // DASHBOARD
+// DASHBOARD
 function atualizarDashboard() {
+    atualizarResumoEditoras();
+}
+// RESUMO POR EDITORA
+// RESUMO POR EDITORA (CARDS)
+function atualizarResumoEditoras() {
 
-    const total = remessas.reduce((s, r) => s + r.total, 0);
-    const reservado = remessas.reduce((s, r) => s + r.reservado, 0);
-    const disponivel = remessas.reduce((s, r) => s + r.disponivel, 0);
+    const container = document.getElementById("resumo-editoras");
+    container.innerHTML = "";
 
-    document.getElementById("total-editoras").textContent = editoras.length;
-    document.getElementById("total-remessas").textContent = remessas.length;
-    document.getElementById("quantidade-total").textContent = total;
-    document.getElementById("quantidade-reservada").textContent = reservado;
-    document.getElementById("quantidade-disponivel").textContent = disponivel;
+    if (editoras.length === 0) {
+        const aviso = document.createElement("p");
+        aviso.textContent = "Nenhuma editora cadastrada.";
+        container.appendChild(aviso);
+        return;
+    }
+
+    editoras.forEach(editora => {
+
+        const daEditora = remessas.filter(r => r.editoraId === editora.id);
+
+        const itens = [
+            ["Remessas cadastradas", daEditora.length, false],
+            ["Quantidade total", daEditora.reduce((s, r) => s + r.total, 0), false],
+            ["Quantidade reservada", daEditora.reduce((s, r) => s + r.reservado, 0), false],
+            ["Quantidade disponível", daEditora.reduce((s, r) => s + r.disponivel, 0), true]
+        ];
+
+        const bloco = document.createElement("div");
+        bloco.className = "resumo-editora";
+
+        const titulo = document.createElement("h2");
+        titulo.textContent = editora.nome;
+        bloco.appendChild(titulo);
+
+        const cards = document.createElement("section");
+        cards.className = "cards";
+
+        itens.forEach(([rotulo, valor, destaque]) => {
+            const card = document.createElement("div");
+            card.className = destaque ? "card highlight" : "card";
+
+            const h3 = document.createElement("h3");
+            h3.textContent = rotulo;
+
+            const p = document.createElement("p");
+            p.textContent = valor;
+
+            card.appendChild(h3);
+            card.appendChild(p);
+            cards.appendChild(card);
+        });
+
+        bloco.appendChild(cards);
+        container.appendChild(bloco);
+    });
 }
 // CONTROLE DE ESTOQUE
 

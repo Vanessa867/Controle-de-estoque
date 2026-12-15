@@ -331,6 +331,15 @@ td {
     font-size: 14px;
     color: #166534;
 }
+.resumo-editora {
+    margin-bottom: 32px;
+}
+
+.resumo-editora h2 {
+    margin-bottom: 12px;
+    font-size: 18px;
+    color: #1e293b;
+}
 
 @media (max-width: 768px) {
     .section-header,
